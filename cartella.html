@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mia Cartella</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; text-align: center; padding: 20px; }
+        #login-screen { margin-top: 50px; }
+        input { padding: 15px; width: 80%; font-size: 18px; border-radius: 10px; border: none; margin-bottom: 20px; }
+        button { padding: 15px 30px; background: #27ae60; color: white; border: none; border-radius: 10px; font-size: 20px; }
+        .cartella { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; background: #bdc3c7; padding: 5px; margin-top: 20px; display: none; }
+        .cell { aspect-ratio: 1/1; background: white; color: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 2px; }
+        .cell.selected { background: #e74c3c; color: white; }
+        .cell.empty { background: #95a5a6; }
+    </style>
+</head>
+<body>
+    <div id="login-screen">
+        <h2>Benvenuto alla Tombola!</h2>
+        <input type="text" id="username" placeholder="Inserisci il tuo nome">
+        <br>
+        <button onclick="entra()">ENTRA IN GIOCO</button>
+        <p style="margin-top:30px; font-size:12px;">Creato da Alessandro Lupoli</p>
+    </div>
+
+    <div id="game-screen" style="display:none">
+        <h3 id="display-nome"></h3>
+        <div id="cartella-grid" class="cartella"></div>
+        <p>Tocca i numeri per segnarli!</p>
+    </div>
+
+    <script>
+        function entra() {
+            const nome = document.getElementById('username').value;
+            if(!nome) return alert("Inserisci un nome!");
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+            document.getElementById('cartella-grid').style.display = 'grid';
+            document.getElementById('display-nome').innerText = "Cartella di " + nome;
+            genera();
+        }
+
+        function genera() {
+            const grid = document.getElementById('cartella-grid');
+            let cells = Array(27).fill(null);
+            for(let r=0; r<3; r++){
+                let spots = [];
+                while(spots.length<5){
+                    let s = Math.floor(Math.random()*9);
+                    if(!spots.includes(s)) spots.push(s);
+                }
+                spots.forEach(s => {
+                    cells[r*9 + s] = Math.floor(Math.random()*10) + (s*10) + 1;
+                });
+            }
+            cells.forEach(n => {
+                const d = document.createElement('div');
+                d.className = n ? 'cell' : 'cell empty';
+                d.innerText = n || '';
+                if(n) d.onclick = () => d.classList.toggle('selected');
+                grid.appendChild(d);
+            });
+        }
+    </script>
+</body>
+</html>

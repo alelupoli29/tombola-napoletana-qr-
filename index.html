@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Tombola Napoletana - Proiettore</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            background: url('napoli-tombola-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white; font-family: 'Segoe UI', sans-serif; text-align: center;
+            margin: 0; height: 100vh; display: flex; flex-direction: column;
+        }
+        .main-box { 
+            background: rgba(0,0,0,0.7); 
+            padding: 40px; 
+            border-radius: 20px; 
+            margin: auto; 
+            border: 2px solid #f1c40f;
+        }
+        h1 { font-size: 60px; color: #f1c40f; text-shadow: 3px 3px #000; margin-top: 0; }
+        #qrcode { background: white; padding: 15px; border-radius: 10px; margin: 20px auto; display: inline-block; }
+        .btn-start { 
+            display: inline-block; margin-top: 20px; padding: 15px 40px; 
+            background: #27ae60; color: white; text-decoration: none; 
+            border-radius: 10px; font-size: 24px; font-weight: bold;
+        }
+        .footer { font-size: 18px; color: #f1c40f; margin-top: 20px; text-shadow: 1px 1px #000; }
+    </style>
+</head>
+<body>
+    <div class="main-box">
+        <h1>TOMBOLA NAPOLETANA</h1>
+        <p style="font-size: 24px;">Scansiona per ricevere la tua cartella</p>
+        <div id="qrcode"></div>
+        <br>
+        <a href="tabellone.html" class="btn-start">APRI TABELLONE</a>
+        <div class="footer">
+            Creato da Alessandro Lupoli - Completamente Gratuito
+        </div>
+    </div>
+
+    <script>
+        // Questo genera il QR che punta alla pagina della cartella
+        const urlCartella = window.location.href.replace('index.html', 'cartella.html');
+        new QRCode(document.getElementById("qrcode"), {
+            text: urlCartella,
+            width: 250,
+            height: 250
+        });
+    </script>
+</body>
+</html>
